@@ -1,0 +1,97 @@
+# =============================================================================
+# Benchmark — monthly reproducible build benchmarks across runner classes.
+#
+# Matrix: 3 runner classes × 3 open-source projects.
+#   macrunara-m4     runs-on: [macos, arm64, macrunara]   (self-hosted M4 nodes)
+#   github-macos-14  runs-on: macos-14                    (hosted M1, free here)
+#   github-xlarge    runs-on: macos-latest-xlarge         (larger runner, PAID —
+#                     must be created in the org first; delete the entry to skip)
+#
+# Each leg uploads its CSV rows + env dump as an artifact; the publish job
+# concatenates everything, regenerates results/summary.md and commits.
+# =============================================================================
+name: Benchmark
+
+on:
+  workflow_dispatch:
+  schedule:
+    # Monthly, day 1 at 03:17 UTC (off-peak minute)
+    - cron: "17 3 1 * *"
+
+permissions:
+  contents: write
+
+jobs:
+  bench:
+    strategy:
+      fail-fast: false
+      matrix:
+        runner:
+          - class: macrunara-m4
+            labels: ["macos", "arm64", "macrunara"]
+          - class: github-macos-14
+            labels: ["macos-14"]
+          - class: github-xlarge
+            labels: ["macos-latest-xlarge"]
+        project: [mastodon-ios, alamofire, rocket-chat-reactnative]
+
+    name: "${{ matrix.project }} @ ${{ matrix.runner.class }}"
+    runs-on: ${{ matrix.runner.labels }}
+
+    env:
+      RUNNER_CLASS: ${{ matrix.runner.class }}
+      RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Capture environment fingerprint
+        run: ./scripts/capture-env.sh "results/env/${RUNNER_CLASS}.txt"
+
+      - name: Run benchmark (${{ matrix.project }})
+        run: ./scripts/bench.sh "${{ matrix.project }}" all
+
+      - name: Upload results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: bench-${{ matrix.runner.class }}-${{ matrix.project }}
+          path: |
+            results/benchmarks.csv
+            results/env/${{ matrix.runner.class }}.txt
+          if-no-files-found: warn
+          retention-days: 90
+
+  publish:
+    needs: bench
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Download all leg artifacts
+        uses: actions/download-artifact@v4
+        with:
+          pattern: bench-*
+          path: artifacts/
+
+      - name: Merge CSV rows (single header)
+        run: |
+          set -euo pipefail
+          mkdir -p results/env
+          out=results/benchmarks.csv
+          echo "recorded_at_utc,project,runner_class,runner_name,os_version,arch,toolchain,mode,duration_seconds,exit_code,run_url" > "$out"
+          for f in artifacts/*/benchmarks.csv; do
+            [ -f "$f" ] && tail -n +2 "$f" >> "$out"
+          done
+          find artifacts -name '*.txt' -exec cp {} results/env/ \;
+
+      - name: Regenerate summary
+        run: python3 scripts/summarize.py
+
+      - name: Commit results
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add results/
+          git diff --cached --quiet || git commit -m "benchmark: monthly run ${{ github.run_id }}"
+          git push

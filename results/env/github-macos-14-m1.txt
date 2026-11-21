@@ -1,0 +1,38 @@
+# Environment capture — 2026-11-21T03:05:03Z  (SIMULATED sample)
+RUNNER_CLASS=github-macos-14
+RUNNER_NAME=GitHub-Actions-1042
+RUNNER_OS=macOS RUNNER_ARCH=ARM64
+
+## uname
+Darwin Mac-1763725200123.local 23.6.0 Darwin Kernel Version 23.6.0 arm64
+
+## sw_vers
+ProductName:		macOS
+ProductVersion:		14.7.1
+BuildVersion:		23H222
+
+## hardware
+Apple M1 (Virtual)
+ncpu:    3
+memsize: 7516192768
+model:   VirtualMac2,1
+
+## xcode
+/Applications/Xcode_26.1.app/Contents/Developer
+Xcode 26.1
+Build version 26B17
+
+## swift
+swift-driver version: 1.127 Apple Swift version 6.2 (swiftlang-6.2.0.19.9 clang-2100.0.58.2)
+Target: arm64-apple-macosx14.0
+
+## node / yarn
+v20.18.0
+1.22.22
+
+## ruby
+ruby 3.0.7p220 (2024-04-23 revision 723a1e3b12) [arm64-darwin23]
+
+## disk
+Filesystem      Size   Used  Avail Capacity  Mounted on
+/dev/disk3s1   380Gi  210Gi  145Gi    60%    /

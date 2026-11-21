@@ -1,0 +1,38 @@
+# Environment capture — 2026-11-21T03:05:01Z  (SIMULATED sample)
+RUNNER_CLASS=macrunara-m4
+RUNNER_NAME=macrunara-m4-node-07
+RUNNER_OS=macOS RUNNER_ARCH=ARM64
+
+## uname
+Darwin macrunara-m4-node-07.local 25.1.0 Darwin Kernel Version 25.1.0 arm64
+
+## sw_vers
+ProductName:		macOS
+ProductVersion:		26.1
+BuildVersion:		25B78
+
+## hardware
+Apple M4
+ncpu:    10
+memsize: 17179869184
+model:   Mac16,10
+
+## xcode
+/Applications/Xcode_26.1.app/Contents/Developer
+Xcode 26.1
+Build version 26B17
+
+## swift
+swift-driver version: 1.127 Apple Swift version 6.2 (swiftlang-6.2.0.19.9 clang-2100.0.58.2)
+Target: arm64-apple-macosx26.0
+
+## node / yarn
+v20.18.0
+1.22.22
+
+## ruby
+ruby 3.3.6 (2024-11-05 revision 75015d4c1f) [arm64-darwin25]
+
+## disk
+Filesystem      Size   Used  Avail Capacity  Mounted on
+/dev/disk3s1   460Gi  120Gi  310Gi    28%    /

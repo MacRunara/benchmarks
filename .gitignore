@@ -1,0 +1,5 @@
+# Local benchmark work trees (cloned subjects live here)
+.bench-work/
+
+# OS noise
+.DS_Store
