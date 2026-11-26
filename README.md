@@ -3,7 +3,7 @@
 > ⚡ **[Install Macrunara](https://github.com/marketplace/macrunara)** → **[Fork](../../fork)** this repo → Actions → **Run workflow**: the full benchmark matrix re-runs on your own account in **~40 min**.
 > 📊 Latest headline: a medium Swift app builds **~42% faster** on Macrunara M4 than on GitHub's `macos-14` (M1) — cold build 7.0 min vs 12.0 min. **(sample data below is SIMULATED until the first live run — see [Status](#status))**
 
-[![Built on Macrunara M4](https://img.shields.io/badge/Built%20on-Macrunara%20M4-brightgreen)](https://macrunara.com)
+[![Built on Macrunara](https://img.shields.io/badge/Built%20on-Macrunara-brightgreen)](https://macrunara.com)
 
 English | [中文](README.zh-CN.md)
 
@@ -89,4 +89,4 @@ results/                  benchmarks.csv + env dumps + summary.md (all public, a
 ## Links
 
 - [Macrunara Quickstart](https://github.com/macrunara/quickstart)
-- [macrunara.com](https://macrunara.com) — dedicated Mac mini M4 CI runners
+- [macrunara.com](https://macrunara.com) — dedicated Mac mini M4/M6 CI runners

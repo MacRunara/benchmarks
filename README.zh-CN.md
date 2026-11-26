@@ -3,7 +3,7 @@
 > ⚡ **[安装 Macrunara](https://github.com/marketplace/macrunara)** → **Fork** 本仓库 → Actions → 手动 **Run workflow**:完整基准矩阵约 **40 分钟**在你自己账号下重跑一遍。
 > 📊 当前头条数据:中型 Swift 应用在 Macrunara M4 上冷构建比官方 `macos-14`(M1)**快约 42%**(7.0 分钟 vs 12.0 分钟)。**（下表为模拟示例数据，首次真实运行后自动替换 —— 见「状态」)**
 
-[![Built on Macrunara M4](https://img.shields.io/badge/Built%20on-Macrunara%20M4-brightgreen)](https://macrunara.com)
+[![Built on Macrunara](https://img.shields.io/badge/Built%20on-Macrunara-brightgreen)](https://macrunara.com)
 
 [English](README.md) | 中文
 
